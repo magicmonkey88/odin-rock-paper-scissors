@@ -26,4 +26,14 @@ const getComputerChoice = () => {
   return choice;
 };
 
+// Display Computer Choice of "Rock", "Paper", or "Scissors"
 console.log(getComputerChoice());
+
+// Create a function named getHumanChoice
+// Prompt User input of "Rock", "Paper", or "Scissors"
+const getHumanChoice = () => {
+  return prompt("Type Rock, Paper, or Scissors.");
+};
+
+// Display Human Choice of "Rock", "Paper", or "Scissors"
+console.log(getHumanChoice());
