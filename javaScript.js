@@ -1,4 +1,11 @@
 // Create a function named getComputerChoice
+//  Generate a random number
+//  If the number is less than one-third
+//    Return "rock"
+//  Otherwise, if the number is less than two-thirds
+//    Return "paper"
+//  Otherwise
+//    Return "scissors"
 const getComputerChoice = () => {
   const randomNumber = Math.random();
   let choice;
@@ -18,6 +25,9 @@ const getComputerChoice = () => {
 };
 
 // Create a function named getHumanChoice
+//  Accept a round number as a parameter
+//  Prompt the human for their choice and display the round number
+//  Return the human's choice
 const getHumanChoice = (round) => {
   return prompt(`Round ${round + 1}: Type Rock, Paper, or Scissors.`);
 };
@@ -26,8 +36,10 @@ const getHumanChoice = (round) => {
 //  Declare humanScore and initialise it to 0
 //  Declare computerScore and initialise it to 0
 //  Create a function named playRound
+//    Accept humanChoice and computerChoice as parameters
+//    Convert humanChoice to lowercase
 //    Determine the round winner
-//    Increment the winner's score
+//    Increment the winner's score if the round is not a tie
 //    Display the round result
 //  Repeat five times
 //    Get the human's choice
