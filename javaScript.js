@@ -1,44 +1,90 @@
-// Display "Hello World"
-console.log("Hello World");
-
-/// Create a function named getComputerChoice
-// Generate a random number
-// If the number is less than one-third
-// Return "Rock"
-// Otherwise, if the number is less than two-thirds
-// Return "Paper"
-// Otherwise
-// Return "Scissors"
+// Create a function named getComputerChoice
 const getComputerChoice = () => {
   const randomNumber = Math.random();
+  let choice;
 
   switch (true) {
     case randomNumber < 1 / 3:
-      choice = "Rock";
+      choice = "rock";
       break;
     case randomNumber < 2 / 3:
-      choice = "Paper";
+      choice = "paper";
       break;
     default:
-      choice = "Scissors";
+      choice = "scissors";
   }
 
   return choice;
 };
 
-// Display Computer Choice of "Rock", "Paper", or "Scissors"
-console.log(getComputerChoice());
-
 // Create a function named getHumanChoice
-// Prompt User input of "Rock", "Paper", or "Scissors"
-const getHumanChoice = () => {
-  return prompt("Type Rock, Paper, or Scissors.");
+const getHumanChoice = (round) => {
+  return prompt(`Round ${round + 1}: Type Rock, Paper, or Scissors.`);
 };
 
-// Display Human Choice of "Rock", "Paper", or "Scissors"
-console.log(getHumanChoice());
+// Create a function named playGame
+//  Declare humanScore and initialise it to 0
+//  Declare computerScore and initialise it to 0
+//  Create a function named playRound
+//    Determine the round winner
+//    Increment the winner's score
+//    Display the round result
+//  Repeat five times
+//    Get the human's choice
+//    Get the computer's choice
+//    Play a round
+//  Compare humanScore and computerScore
+//  Determine the overall winner
+//  Display the final result and scores
+const playGame = () => {
+  let humanScore = 0;
+  let computerScore = 0;
+  const playRound = (humanChoice, computerChoice) => {
+    const humanChoiceLowered = humanChoice.toLowerCase();
+    let result;
 
-// Declare a variable named humanScore and initialise it to 0
-// Declare a variable named computerScore and initialise it to 0
-let humanScore = 0;
-let computerScore = 0;
+    switch (true) {
+      case humanChoiceLowered === computerChoice:
+        result = "It's a tie!";
+        break;
+      case humanChoiceLowered === "rock" && computerChoice === "scissors":
+      case humanChoiceLowered === "paper" && computerChoice === "rock":
+      case humanChoiceLowered === "scissors" && computerChoice === "paper":
+        result = `You win! ${humanChoiceLowered} beats ${computerChoice}!`;
+        humanScore++;
+        break;
+      default:
+        result = `You lose! ${computerChoice} beats ${humanChoiceLowered}.`;
+        computerScore++;
+    }
+
+    console.log(result);
+  };
+
+  for (let round = 0; round < 5; round++) {
+    const humanSelection = getHumanChoice(round);
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+  }
+  let finalResult;
+
+  switch (true) {
+    case humanScore > computerScore:
+      finalResult = "You Win!";
+      break;
+    case humanScore < computerScore:
+      finalResult = "You Lose!";
+      break;
+    default:
+      finalResult = "It's a Tie!";
+  }
+
+  const finalScore = `${finalResult}\nYou: ${humanScore}\nComputer: ${computerScore}`;
+
+  alert(finalScore);
+  console.log(finalScore);
+};
+
+// Call playGame
+playGame();
