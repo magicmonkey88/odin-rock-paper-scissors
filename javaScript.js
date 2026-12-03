@@ -37,3 +37,8 @@ const getHumanChoice = () => {
 
 // Display Human Choice of "Rock", "Paper", or "Scissors"
 console.log(getHumanChoice());
+
+// Declare a variable named humanScore and initialise it to 0
+// Declare a variable named computerScore and initialise it to 0
+let humanScore = 0;
+let computerScore = 0;
